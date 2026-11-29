@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis result | MangoCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">🥭 MangoCare</a>
+    <span class="tag">Student ML Project</span>
+  </header>
+  <main class="container result-page">
+    <section class="result-card">
+      <p class="eyebrow">IMAGE UPLOAD RESULT</p>
+      <h1>Thanks for submitting your leaf image.</h1>
+      <img class="preview" src="{{ url_for('uploaded_image', filename=result.filename) }}" alt="Uploaded mango leaf">
+      {% if result.status == "not_ready" %}
+        <div class="notice">
+          <h2>Model setup in progress</h2>
+          <p>{{ result.message }}</p>
+        </div>
+      {% else %}
+        <div class="success">
+          <h2>Predicted class: {{ result.label }}</h2>
+          <p>Model confidence: {{ result.confidence }}%</p>
+          <p class="small">This is an experimental model output, not a confirmed diagnosis.</p>
+        </div>
+      {% endif %}
+      <a class="back-button" href="/">Check another image</a>
+    </section>
+  </main>
+</body>
+</html>

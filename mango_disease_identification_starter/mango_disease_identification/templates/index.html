@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MangoCare | Leaf Health Check</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">🥭 MangoCare</a>
+    <span class="tag">Student ML Project</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">SMART FARMING • MANGO LEAF ANALYSIS</p>
+      <h1>Check the health<br>of your mango leaves.</h1>
+      <p class="intro">Upload a clear photo of a mango leaf. Once the machine-learning model is trained and connected, the app will provide an experimental classification.</p>
+    </section>
+
+    <section class="upload-card">
+      <div class="upload-icon">🌿</div>
+      <h2>Upload a leaf image</h2>
+      <p class="muted">Choose a JPG, PNG, or WEBP image (maximum 8 MB).</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data">
+        <label class="file-label" for="leaf_image">Choose image</label>
+        <input id="leaf_image" name="leaf_image" type="file" accept=".png,.jpg,.jpeg,.webp" required>
+        <p id="file-name" class="file-name">No image selected</p>
+        <button type="submit">Upload and check</button>
+      </form>
+      <p class="privacy">Your uploaded image is stored locally in this project’s uploads folder.</p>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div><span>01</span><h3>Upload</h3><p>Select a clear mango leaf photo.</p></div>
+        <div><span>02</span><h3>Analyze</h3><p>The trained image model evaluates the photo.</p></div>
+        <div><span>03</span><h3>View result</h3><p>See the predicted class and confidence.</p></div>
+      </div>
+    </section>
+    <p class="disclaimer">Educational prototype only. Do not use an automated prediction as a substitute for advice from an agricultural expert.</p>
+  </main>
+
+  <script>
+    const input = document.getElementById("leaf_image");
+    const fileName = document.getElementById("file-name");
+    input.addEventListener("change", () => {
+      fileName.textContent = input.files.length ? input.files[0].name : "No image selected";
+    });
+  </script>
+</body>
+</html>
